@@ -80,11 +80,6 @@ OPENAI_KEY=$(az cognitiveservices account keys list \
   --name "$SHARED_OPENAI_NAME" \
   --query "key1" -o tsv)
 
-STORAGE_CONN=$(az storage account show-connection-string \
-  --name "$STORAGE_NAME" \
-  --resource-group "$RESOURCE_GROUP" \
-  --query connectionString -o tsv)
-
 APPINSIGHTS_CONN=$(az monitor app-insights component show \
   --app "$APP_INSIGHTS" \
   --resource-group "$RESOURCE_GROUP" \
@@ -98,7 +93,6 @@ az webapp config appsettings set \
     AZURE_OPENAI_DEPLOYMENT="gpt-5-chat-deployment" \
     AZURE_OPENAI_API_VERSION="2024-08-01-preview" \
     AZURE_OPENAI_API_KEY="$OPENAI_KEY" \
-    AZURE_STORAGE_CONNECTION_STRING="$STORAGE_CONN" \
     APPLICATIONINSIGHTS_CONNECTION_STRING="$APPINSIGHTS_CONN" \
     LOG_LEVEL="INFO" \
     ENABLE_CACHE="true" \
