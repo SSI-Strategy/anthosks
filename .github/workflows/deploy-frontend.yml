@@ -8,6 +8,10 @@ on:
       - 'frontend/**'
       - '.github/workflows/deploy-frontend.yml'
 
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -35,10 +39,12 @@ jobs:
         VITE_API_SCOPES: 'api://8cd494f0-2240-4fb2-979c-d79b392a9ed8/access_as_user'
         VITE_API_URL: 'https://app-anthosks-api-se-01-p.azurewebsites.net'
 
-    - name: Azure Login
+    - name: Azure Login (OIDC)
       uses: azure/login@v2
       with:
-        creds: ${{ secrets.AZURE_CREDENTIALS }}
+        client-id: ${{ secrets.AZURE_CLIENT_ID }}
+        tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+        subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
     - name: Create deployment package and deploy
       working-directory: ./frontend
