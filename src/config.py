@@ -11,20 +11,16 @@ class Config(BaseSettings):
 
     # Azure OpenAI
     AZURE_OPENAI_ENDPOINT: str = Field(
-        default="https://swedencentral.api.cognitive.microsoft.com/",
+        default="https://ais-shared-se-01-p.cognitiveservices.azure.com/",
         description="Azure OpenAI endpoint URL"
     )
     AZURE_OPENAI_DEPLOYMENT: str = Field(
-        default="gpt-5-chat-deployment",
+        default="gpt-chat-latest",
         description="Deployment name"
     )
     AZURE_OPENAI_API_VERSION: str = Field(
         default="2024-08-01-preview",
         description="API version"
-    )
-    AZURE_OPENAI_API_KEY: Optional[str] = Field(
-        default=None,
-        description="API key (optional, falls back to Azure CLI auth)"
     )
 
     # Local Storage

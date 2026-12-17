@@ -20,7 +20,7 @@ This document describes the Azure infrastructure and deployment process for the 
 | Blob Containers | `anthosks-uploads`, `anthosks-reports` | File storage |
 
 ### Shared Resources (from rg-shared_resources-se-01-p)
-- **Azure OpenAI**: `oai-shared-se-01-p` with deployment `gpt-5-chat-deployment`
+- **Azure OpenAI**: `ais-shared-se-01-p` with deployment `gpt-chat-latest` (Entra token auth)
 - **PostgreSQL**: Cloud database with `anthosks` schema
 
 ---
@@ -50,10 +50,9 @@ chmod +x scripts/setup_infrastructure.sh
 
 | Variable | Value | Status |
 |----------|-------|--------|
-| `AZURE_OPENAI_ENDPOINT` | `https://oai-shared-se-01-p.openai.azure.com/` | ✅ Set |
-| `AZURE_OPENAI_DEPLOYMENT` | `gpt-5-chat-deployment` | ✅ Set |
+| `AZURE_OPENAI_ENDPOINT` | `https://ais-shared-se-01-p.cognitiveservices.azure.com/` | ✅ Set |
+| `AZURE_OPENAI_DEPLOYMENT` | `gpt-chat-latest` | ✅ Set |
 | `AZURE_OPENAI_API_VERSION` | `2024-08-01-preview` | ✅ Set |
-| `AZURE_OPENAI_API_KEY` | (from shared resource) | ✅ Set |
 | `DATABASE_URL` | `postgresql://...` | ⚠️ **NEEDS TO BE SET** |
 | `AZURE_STORAGE_CONNECTION_STRING` | (from storage account) | ✅ Set |
 | `APPLICATIONINSIGHTS_CONNECTION_STRING` | (from App Insights) | ✅ Set |

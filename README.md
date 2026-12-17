@@ -32,7 +32,7 @@ AnthosKS is a local Python application that extracts structured data from 41-pag
 
 - Python 3.10+
 - Azure CLI installed and configured
-- Access to Azure OpenAI resource (`oai-shared-se-01-p`)
+- Access to Azure OpenAI resource (`ais-shared-se-01-p`) with Cognitive Services OpenAI User
 
 ## Installation
 
@@ -66,8 +66,8 @@ cp .env.example .env
 Edit `.env` with your Azure OpenAI settings:
 
 ```env
-AZURE_OPENAI_ENDPOINT=https://swedencentral.api.cognitive.microsoft.com/
-AZURE_OPENAI_DEPLOYMENT=gpt-5-chat-deployment
+AZURE_OPENAI_ENDPOINT=https://ais-shared-se-01-p.cognitiveservices.azure.com/
+AZURE_OPENAI_DEPLOYMENT=gpt-chat-latest
 AZURE_OPENAI_API_VERSION=2024-08-01-preview
 ```
 
@@ -174,9 +174,8 @@ All configuration is managed via environment variables in `.env`:
 
 ### Azure OpenAI
 - `AZURE_OPENAI_ENDPOINT`: Azure OpenAI endpoint URL
-- `AZURE_OPENAI_DEPLOYMENT`: Deployment name (default: gpt-5-chat-deployment)
+- `AZURE_OPENAI_DEPLOYMENT`: Deployment name (default: gpt-chat-latest)
 - `AZURE_OPENAI_API_VERSION`: API version
-- `AZURE_OPENAI_API_KEY`: (Optional) API key for authentication
 
 ### Storage
 - `INPUT_PATH`: Input PDF directory (default: ./data/input)
@@ -238,7 +237,7 @@ az account show
 
 # Check access to OpenAI resource
 az cognitiveservices account show \
-  --name oai-shared-se-01-p \
+  --name ais-shared-se-01-p \
   --resource-group rg-shared_resources-se-01-p
 ```
 

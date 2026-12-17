@@ -27,11 +27,6 @@ class LLMExtractor:
 
     def _get_credential(self):
         """Get Azure credential (CLI for local, Managed Identity for cloud)."""
-        # Check if API key is available
-        if config.AZURE_OPENAI_API_KEY:
-            logger.info("Using API key authentication")
-            return None  # Will use API key directly
-
         try:
             # Try Azure CLI first (local development)
             credential = AzureCliCredential()
@@ -46,23 +41,14 @@ class LLMExtractor:
             return DefaultAzureCredential()
 
     def _initialize_client(self) -> AzureOpenAI:
-        """Initialize Azure OpenAI client."""
-        if config.AZURE_OPENAI_API_KEY:
-            # Use API key authentication
-            return AzureOpenAI(
-                azure_endpoint=config.AZURE_OPENAI_ENDPOINT,
-                api_key=config.AZURE_OPENAI_API_KEY,
-                api_version=config.AZURE_OPENAI_API_VERSION
-            )
-        else:
-            # Use Azure AD token authentication
-            return AzureOpenAI(
-                azure_endpoint=config.AZURE_OPENAI_ENDPOINT,
-                api_version=config.AZURE_OPENAI_API_VERSION,
-                azure_ad_token_provider=lambda: self.credential.get_token(
-                    "https://cognitiveservices.azure.com/.default"
-                ).token
-            )
+        """Initialize Azure OpenAI client with Entra token authentication."""
+        return AzureOpenAI(
+            azure_endpoint=config.AZURE_OPENAI_ENDPOINT,
+            api_version=config.AZURE_OPENAI_API_VERSION,
+            azure_ad_token_provider=lambda: self.credential.get_token(
+                "https://cognitiveservices.azure.com/.default"
+            ).token
+        )
 
     def extract_report(
         self,
